@@ -1,0 +1,3 @@
+public enum Genero {
+    ACCION, AVENTURA, COMEDIA, DRAMA, TERROR, FANTASIA
+}

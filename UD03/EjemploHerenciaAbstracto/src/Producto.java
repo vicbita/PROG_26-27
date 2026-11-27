@@ -1,6 +1,6 @@
-public abstract class Producto {
+public abstract class Producto implements Stock {
 
-    //PRIMERO: Una clase abstracta no puede instanciarse (no se usa constructor)
+    //PRIMERO: Una clase abstracta no puede instanciarse (no se usa constructor)(no tiene objetos)
     //SEGUNDO: Podemos definir metodos abstractos y metodos normales
 
     protected String codigo;

@@ -61,4 +61,24 @@ public class Libro extends Producto{
 
         return sb.toString();
     }
+
+    @Override
+    public int getStock() {
+        return 0;
+    }
+
+    @Override
+    public void setStock(int stock) {
+
+    }
+
+    @Override
+    public void disableItem() {
+
+    }
+
+    @Override
+    public void enableItem() {
+
+    }
 }

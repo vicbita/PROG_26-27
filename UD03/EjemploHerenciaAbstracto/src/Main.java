@@ -8,4 +8,3 @@ public class Main {
             IO.println(zelda);
         }
     }
-}

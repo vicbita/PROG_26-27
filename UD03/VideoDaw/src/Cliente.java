@@ -8,17 +8,16 @@ public class Cliente {
     private String direccion;
     private LocalDate fechaNacimiento;
     private LocalDate fechaBaja;
-    private Pelicula peliculasAlquildas [];
+    private Pelicula peliculasAlquildas [] = new Pelicula[100];
 
     private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    public Cliente(int numSocio, String dni, String nombre, String direccion, LocalDate fechaNacimiento, Pelicula[] peliculasAlquildas) {
+    public Cliente(int numSocio, String dni, String nombre, String direccion, LocalDate fechaNacimiento) {
         this.numSocio = numSocio;
         this.dni = dni;
         this.nombre = nombre;
         this.direccion = direccion;
         this.fechaNacimiento = fechaNacimiento;
-        this.peliculasAlquildas = peliculasAlquildas;
     }
 
 

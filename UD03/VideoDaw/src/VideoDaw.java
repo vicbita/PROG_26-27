@@ -1,4 +1,136 @@
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class VideoDaw {
+
+    private  String CIF;
+    private String direccion;
+    private LocalDate fechaAlta;
+    private Pelicula peliculasRegistradas [] = new Pelicula[100];
+    private Cliente clientesRegistrados [] = new Cliente[100];
+
+    private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    public VideoDaw(String CIF, String direccion, LocalDate fechaAlta) {
+        this.CIF = CIF;
+        this.direccion = direccion;
+        this.fechaAlta = fechaAlta;
+
+    }
+
+    public String getCIF() {
+        return CIF;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public LocalDate getFechaAlta() {
+        return fechaAlta;
+    }
+
+    public Pelicula [] getPeliculasRegistradas() {
+        return peliculasRegistradas;
+    }
+
+    public Cliente [] getClientesRegistrados() {
+        return clientesRegistrados;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("CIF: ").append(this.CIF).append("\n");
+        sb.append("Direccion: ").append(this.direccion).append("\n");
+        sb.append("Fecha Alta: ").append(this.fechaAlta.format(dtf)).append("\n");
+        return sb.toString();
+    }
+
+    public String mostrarPeliculasRegistradas (){
+        String mostrarPeliculasRegistradas = "";
+
+        for (int i = 0; i < peliculasRegistradas.length; i++) {
+
+            mostrarPeliculasRegistradas += peliculasRegistradas[i].toString();
+        }
+
+        return mostrarPeliculasRegistradas;
+    }
+
+    public String mostrarClientesRegistrados(){
+
+        String mostrarClientesRegistrados = "";
+
+        for (int i = 0; i <clientesRegistrados.length ; i++) {
+            mostrarClientesRegistrados+= clientesRegistrados[i].toString();
+
+        }
+        return mostrarClientesRegistrados;
+    }
+
+    public boolean alquilarPelicula(Pelicula pelicula , Cliente cliente){
+        boolean resultado = false;
+
+        if (pelicula.isAlquilada() == false){
+
+            for (int i = 0; i < cliente.getPeliculasAlquildas().length; i++) {
+
+                if (cliente.getPeliculasAlquildas()[i] == null) {
+
+                    cliente.getPeliculasAlquildas()[i] = pelicula;
+
+                    pelicula.setAlquilada(true);
+                    resultado = true;
+                    pelicula.setFechaAlquiler(LocalDateTime.now());
+
+                    break;
+                }
+
+            }
+
+        }
+        return resultado;
+    }
+
+
+    public boolean devolverPelicula (Pelicula pelicula, Cliente cliente){
+        boolean resultado = false;
+
+       // if (Duration.between(pelicula.getFechaAlquiler(), LocalDateTime.now()).toHours() >=48 ){}
+        if (pelicula != null){
+
+            if (pelicula.isAlquilada() == true) {
+                /*Aqui declaro la variable index = -1, y va ser la posicion donde se va a encontrar el objeto,de momento -1, luego
+                * cuando ya se donde se encuentra, el -1 se cambia por la posicion del array
+                * es decir el idex = [i] */
+                int index = -1;
+                for (int i = 0; i < cliente.getPeliculasAlquildas().length; i++) {
+                    if (cliente.getPeliculasAlquildas()[i] != null) {
+                        if (cliente.getPeliculasAlquildas()[i] == pelicula) {
+                            index = i;
+                            break;
+                        }
+                    }
+                }
+                /*Aqui ya digo si se ha encontrado lo que tiene que hacer es
+                * un for empezando del index ( la posicion de lo que vamos a eliminar va hasta final dell array*/
+                if (index != -1) {
+                    for (int i = index; i < cliente.getPeliculasAlquildas().length - 1; i++) {
+                        cliente.getPeliculasAlquildas()[i] = cliente.getPeliculasAlquildas()[i + 1];
+                    }
+
+                    cliente.getPeliculasAlquildas()[cliente.getPeliculasAlquildas().length - 1] = null;
+
+                    pelicula.setAlquilada(false);
+                    resultado = true;
+                }
+        }
+}
+        return  resultado;
+    }
 
 
 }

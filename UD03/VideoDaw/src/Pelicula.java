@@ -57,7 +57,9 @@ public class Pelicula {
         isAlquilada = alquilada;
     }
 
-
+    public void setFechaAlquiler(LocalDateTime fechaAlquiler) {
+        this.fechaAlquiler = fechaAlquiler;
+    }
 
     @Override
     public String toString() {

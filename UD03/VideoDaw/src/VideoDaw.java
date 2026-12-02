@@ -132,5 +132,52 @@ public class VideoDaw {
         return  resultado;
     }
 
+    public boolean darDeBajaCliente (Cliente cliente){
+        boolean resultado = false;
+        if (cliente!=null){
+            int index = -1;
+            for (int i = 0; i < clientesRegistrados.length; i++) {
+                if (clientesRegistrados[i] != null) {
+                    if (clientesRegistrados[i] == cliente) {
+                        index = i;
+                        break;
+                    }
+                }
+            }
+            if (index != -1) {
+                for (int i = index; i < clientesRegistrados.length - 1; i++) {
+                   // [i+1] Porque quiero copiar el elemento que está a la derecha en la posición actual, desplazándolo una posición hacia la izquierda.
+                  clientesRegistrados[i] = clientesRegistrados[i + 1];
+
+                }
+                clientesRegistrados[clientesRegistrados.length-1] = null;
+                resultado = true;
+                cliente.setFechaBaja(LocalDate.now()); //Registra la fecha de baja.
+            }
+
+        }
+
+        return  resultado;
+    }
+
+    public boolean registrarCliente(Cliente cliente){
+        boolean resultado = false;
+
+        if (cliente != null){
+            for (int i = 0; i <clientesRegistrados.length ; i++) {
+                if (clientesRegistrados[i] == null){
+
+                    clientesRegistrados[i] = cliente;
+                    break;
+
+                }
+
+                resultado = true;
+            }
+
+        }
+
+        return resultado;
+    }
 
 }

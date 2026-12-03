@@ -15,7 +15,16 @@ public class Pelicula {
     private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
     private final DateTimeFormatter dtf2 = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    public Pelicula(boolean isAlquilada, int id, String titulo, Genero genero, LocalDate fechaRegistro, LocalDate fechaBaja, LocalDateTime fechaAlquiler) {
+
+    public Pelicula( int id, String titulo, Genero genero, LocalDate fechaRegistro) {
+        this.isAlquilada = false;
+        this.id = id;
+        this.titulo = titulo;
+        this.genero = genero;
+        this.fechaRegistro = fechaRegistro;
+    }
+
+    public Pelicula( int id, String titulo, Genero genero, LocalDate fechaRegistro, LocalDate fechaBaja, LocalDateTime fechaAlquiler) {
         this.isAlquilada = false;
         this.id = id;
         this.titulo = titulo;
@@ -61,6 +70,10 @@ public class Pelicula {
         this.fechaAlquiler = fechaAlquiler;
     }
 
+    public void setFechaBaja(LocalDate fechaBaja) {
+        this.fechaBaja = fechaBaja;
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -68,8 +81,8 @@ public class Pelicula {
         sb.append("Titulo: ").append(this.titulo).append("\n");
         sb.append("Genero: ").append(this.genero).append("\n");
         sb.append("Fecha de Registro: ").append(this.fechaRegistro.format(dtf2)).append("\n");
-        sb.append("Fecha de Baja: ").append(this.fechaBaja.format(dtf2)).append("\n");
-        sb.append("Fecha de Alquiler: ").append(this.fechaAlquiler.format(dtf)).append("\n");
+        sb.append("Fecha de Baja: ").append(this.fechaBaja == null ? "null" : this.fechaBaja.format(dtf2)).append("\n");//Mejor hacer asi para no comer null pointer
+        sb.append("Fecha de Alquiler: ").append(this.fechaAlquiler == null ? "null" : this.fechaAlquiler.format(dtf)).append("\n");//Mejor hacer asi para no comer null pointer
         sb.append("Esta alquilada?: ").append(this.isAlquilada).append("\n");
 
         return sb.toString();

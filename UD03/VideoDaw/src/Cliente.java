@@ -73,7 +73,7 @@ public class Cliente {
         sb.append("Numero de Socio: ").append(this.numSocio).append("\n");
         sb.append("Direccion: ").append(this.direccion).append("\n");
         sb.append("Fecha Nacimiento: ").append(this.fechaNacimiento.format(dtf)).append("\n");
-        sb.append("Fecha de Baja: ").append(this.fechaBaja.format(dtf)).append("\n");
+        sb.append("Fecha de Baja: ").append(this.fechaBaja == null ? "null" : this.fechaBaja.format(dtf)).append("\n");//Mejor hacer asi para no comer null pointer
         return sb.toString();
     }
 
@@ -82,8 +82,9 @@ public class Cliente {
         String mostrarPeliculasAlquiladas = "";
 
         for (int i = 0; i < peliculasAlquildas.length; i++) {
-
-            mostrarPeliculasAlquiladas += peliculasAlquildas[i].toString();
+            if (peliculasAlquildas[i] != null) {
+                mostrarPeliculasAlquiladas += peliculasAlquildas[i].toString();
+            }
         }
 
         return mostrarPeliculasAlquiladas;

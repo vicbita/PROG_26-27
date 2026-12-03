@@ -52,10 +52,12 @@ public class VideoDaw {
     public String mostrarPeliculasRegistradas (){
         String mostrarPeliculasRegistradas = "";
 
-        for (int i = 0; i < peliculasRegistradas.length; i++) {
 
-            mostrarPeliculasRegistradas += peliculasRegistradas[i].toString();
-        }
+            for (int i = 0; i < peliculasRegistradas.length; i++) {
+                if (peliculasRegistradas[i]!= null) { //SIEMPRE PARA NO TENER NULL POINTER
+                    mostrarPeliculasRegistradas += peliculasRegistradas[i].toString();
+                }
+            }
 
         return mostrarPeliculasRegistradas;
     }
@@ -64,10 +66,13 @@ public class VideoDaw {
 
         String mostrarClientesRegistrados = "";
 
-        for (int i = 0; i <clientesRegistrados.length ; i++) {
-            mostrarClientesRegistrados+= clientesRegistrados[i].toString();
+            for (int i = 0; i <clientesRegistrados.length ; i++) {
+                if (clientesRegistrados[i] != null) {
+                    mostrarClientesRegistrados += clientesRegistrados[i].toString();
 
-        }
+                }
+            }
+
         return mostrarClientesRegistrados;
     }
 
@@ -163,21 +168,91 @@ public class VideoDaw {
     public boolean registrarCliente(Cliente cliente){
         boolean resultado = false;
 
-        if (cliente != null){
-            for (int i = 0; i <clientesRegistrados.length ; i++) {
-                if (clientesRegistrados[i] == null){
+        boolean dniDuplicado = false;
+        if (cliente!=null) {
+            for (int i = 0; i < clientesRegistrados.length; i++) {
+                if (clientesRegistrados[i] != null) {
+                    if (clientesRegistrados[i].getDni().equals(cliente.getDni())) {
+                        dniDuplicado = true;
+                        break;
+                    }
+                }
+            }
+        }
 
-                    clientesRegistrados[i] = cliente;
-                    break;
+                if (cliente != null && !dniDuplicado){
+                    for (int j = 0; j <clientesRegistrados.length ; j++) {
+                        if (clientesRegistrados[j] == null){
+
+                            clientesRegistrados[j] = cliente;
+                            resultado = true;
+                            break;
+                        }
+
+
+                    }
 
                 }
-
-                resultado = true;
-            }
-
-        }
 
         return resultado;
     }
 
+
+    public boolean registrarPelicula(Pelicula pelicula){
+        boolean resultado = false;
+        boolean idPeliDuplicado = false;
+        if (pelicula != null){
+
+            for (int i = 0; i <peliculasRegistradas.length ; i++) {
+                if (peliculasRegistradas[i] != null) {
+                    if (peliculasRegistradas[i].getId() == pelicula.getId()) {
+                        idPeliDuplicado = true;
+                        break;
+                    }
+                }
+            }
+        }
+            if (pelicula != null && !idPeliDuplicado) {
+                for (int j = 0; j < peliculasRegistradas.length; j++) {
+
+                    if (peliculasRegistradas[j] == null) {
+
+                        peliculasRegistradas[j] = pelicula;
+                        resultado = true;
+                        break;
+                    }
+                }
+            }
+
+        return resultado;
+    }
+
+
+    public boolean darDeBajaPelicula (Pelicula pelicula ){
+        boolean resultado = false;
+
+        if (pelicula!=null){
+            int index = -1;
+            for (int i = 0; i < peliculasRegistradas.length; i++) {
+                if (peliculasRegistradas[i] != null) {
+                    if (peliculasRegistradas[i] == pelicula) {
+                        index = i;
+                        break;
+                    }
+                }
+            }
+            if (index != -1) {
+                for (int i = index; i < peliculasRegistradas.length - 1; i++) {
+                    // [i+1] Porque quiero copiar el elemento que está a la derecha en la posición actual, desplazándolo una posición hacia la izquierda.
+                    peliculasRegistradas[i] = peliculasRegistradas[i + 1];
+
+                }
+                peliculasRegistradas[peliculasRegistradas.length-1] = null;
+                resultado = true;
+                pelicula.setFechaBaja(LocalDate.now()); //Registra la fecha de baja.
+            }
+        }
+
+        return resultado;
+    }
 }

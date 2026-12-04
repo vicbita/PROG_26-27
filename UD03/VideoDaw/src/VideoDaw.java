@@ -8,8 +8,8 @@ public class VideoDaw {
     private  String CIF;
     private String direccion;
     private LocalDate fechaAlta;
-    private Pelicula peliculasRegistradas [] = new Pelicula[100];
-    private Cliente clientesRegistrados [] = new Cliente[100];
+    private Pelicula peliculasRegistradas [] ;
+    private Cliente clientesRegistrados [] ;
 
     private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -17,6 +17,9 @@ public class VideoDaw {
         this.CIF = CIF;
         this.direccion = direccion;
         this.fechaAlta = fechaAlta;
+
+        peliculasRegistradas = new Pelicula[100];
+        clientesRegistrados  = new Cliente[100];
 
     }
 
@@ -78,7 +81,6 @@ public class VideoDaw {
 
     public boolean alquilarPelicula(Pelicula pelicula , Cliente cliente){
         boolean resultado = false;
-
         if (pelicula.isAlquilada() == false){
 
             for (int i = 0; i < cliente.getPeliculasAlquildas().length; i++) {
@@ -255,4 +257,15 @@ public class VideoDaw {
 
         return resultado;
     }
+
+
+//
+//     private void aumentarPeliculas(){
+//
+//        Pelicula [] pelisAux = new Pelicula[this.peliculasRegistradas.length * 2];
+//         for (int i = 0; i < peliculasRegistradas.length ; i++) {
+//             pelisAux [i] = this.peliculasRegistradas[i];
+//         }
+//         this.peliculasRegistradas = pelisAux;
+//     }
 }

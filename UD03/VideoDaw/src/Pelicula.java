@@ -1,7 +1,6 @@
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-
 public class Pelicula {
 
     private  int id;
@@ -12,13 +11,15 @@ public class Pelicula {
     private LocalDateTime fechaAlquiler;
     private boolean isAlquilada;
 
+    //Los contadores deben estar en static!!! Se almacena en toda la clase y no en un objeto solo!!!!!
+
     private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
     private final DateTimeFormatter dtf2 = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 
     public Pelicula( int id, String titulo, Genero genero, LocalDate fechaRegistro) {
         this.isAlquilada = false;
-        this.id = id;
+        this.id = id; //UUID
         this.titulo = titulo;
         this.genero = genero;
         this.fechaRegistro = fechaRegistro;
@@ -73,6 +74,8 @@ public class Pelicula {
     public void setFechaBaja(LocalDate fechaBaja) {
         this.fechaBaja = fechaBaja;
     }
+
+
 
     @Override
     public String toString() {

@@ -8,7 +8,7 @@ public class Cliente {
     private String direccion;
     private LocalDate fechaNacimiento;
     private LocalDate fechaBaja;
-    private Pelicula peliculasAlquildas [] = new Pelicula[100];
+    private Pelicula peliculasAlquildas [];
 
     private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -18,6 +18,8 @@ public class Cliente {
         this.nombre = nombre;
         this.direccion = direccion;
         this.fechaNacimiento = fechaNacimiento;
+
+        peliculasAlquildas  = new Pelicula[100];
     }
 
 
@@ -84,6 +86,8 @@ public class Cliente {
         for (int i = 0; i < peliculasAlquildas.length; i++) {
             if (peliculasAlquildas[i] != null) {
                 mostrarPeliculasAlquiladas += peliculasAlquildas[i].toString();
+
+                //sb.append(this.peliculasAlquiladas[i],toString());
             }
         }
 
@@ -92,6 +96,8 @@ public class Cliente {
     }
 
 
+
+    //DEBO TENER AQUI UN METODO PARA ALQUILAR PELICULA
 
 
 

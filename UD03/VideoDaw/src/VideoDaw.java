@@ -5,11 +5,11 @@ import java.time.format.DateTimeFormatter;
 
 public class VideoDaw {
 
-    private  String CIF;
+    private String CIF;
     private String direccion;
     private LocalDate fechaAlta;
-    private Pelicula peliculasRegistradas [] ;
-    private Cliente clientesRegistrados [] ;
+    private Pelicula peliculasRegistradas[];
+    private Cliente clientesRegistrados[];
 
     private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -19,7 +19,7 @@ public class VideoDaw {
         this.fechaAlta = fechaAlta;
 
         peliculasRegistradas = new Pelicula[100];
-        clientesRegistrados  = new Cliente[100];
+        clientesRegistrados = new Cliente[100];
 
     }
 
@@ -35,11 +35,11 @@ public class VideoDaw {
         return fechaAlta;
     }
 
-    public Pelicula [] getPeliculasRegistradas() {
+    public Pelicula[] getPeliculasRegistradas() {
         return peliculasRegistradas;
     }
 
-    public Cliente [] getClientesRegistrados() {
+    public Cliente[] getClientesRegistrados() {
         return clientesRegistrados;
     }
 
@@ -52,36 +52,36 @@ public class VideoDaw {
         return sb.toString();
     }
 
-    public String mostrarPeliculasRegistradas (){
+    public String mostrarPeliculasRegistradas() {
         String mostrarPeliculasRegistradas = "";
 
 
-            for (int i = 0; i < peliculasRegistradas.length; i++) {
-                if (peliculasRegistradas[i]!= null) { //SIEMPRE PARA NO TENER NULL POINTER
-                    mostrarPeliculasRegistradas += peliculasRegistradas[i].toString();
-                }
+        for (int i = 0; i < peliculasRegistradas.length; i++) {
+            if (peliculasRegistradas[i] != null) { //SIEMPRE PARA NO TENER NULL POINTER
+                mostrarPeliculasRegistradas += peliculasRegistradas[i].toString();
             }
+        }
 
         return mostrarPeliculasRegistradas;
     }
 
-    public String mostrarClientesRegistrados(){
+    public String mostrarClientesRegistrados() {
 
         String mostrarClientesRegistrados = "";
 
-            for (int i = 0; i <clientesRegistrados.length ; i++) {
-                if (clientesRegistrados[i] != null) {
-                    mostrarClientesRegistrados += clientesRegistrados[i].toString();
+        for (int i = 0; i < clientesRegistrados.length; i++) {
+            if (clientesRegistrados[i] != null) {
+                mostrarClientesRegistrados += clientesRegistrados[i].toString();
 
-                }
             }
+        }
 
         return mostrarClientesRegistrados;
     }
 
-    public boolean alquilarPelicula(Pelicula pelicula , Cliente cliente){
+    public boolean alquilarPelicula(Pelicula pelicula, Cliente cliente) {
         boolean resultado = false;
-        if (pelicula.isAlquilada() == false){
+        if (pelicula.isAlquilada() == false) {
 
             for (int i = 0; i < cliente.getPeliculasAlquildas().length; i++) {
 
@@ -103,16 +103,16 @@ public class VideoDaw {
     }
 
 
-    public boolean devolverPelicula (Pelicula pelicula, Cliente cliente){
+    public boolean devolverPelicula(Pelicula pelicula, Cliente cliente) {
         boolean resultado = false;
 
-       // if (Duration.between(pelicula.getFechaAlquiler(), LocalDateTime.now()).toHours() >=48 ){}
-        if (pelicula != null){
+        // if (Duration.between(pelicula.getFechaAlquiler(), LocalDateTime.now()).toHours() >=48 ){}
+        if (pelicula != null) {
 
             if (pelicula.isAlquilada() == true) {
                 /*Aqui declaro la variable index = -1, y va ser la posicion donde se va a encontrar el objeto,de momento -1, luego
-                * cuando ya se donde se encuentra, el -1 se cambia por la posicion del array
-                * es decir el idex = [i] */
+                 * cuando ya se donde se encuentra, el -1 se cambia por la posicion del array
+                 * es decir el idex = [i] */
                 int index = -1;
                 for (int i = 0; i < cliente.getPeliculasAlquildas().length; i++) {
                     if (cliente.getPeliculasAlquildas()[i] != null) {
@@ -123,7 +123,7 @@ public class VideoDaw {
                     }
                 }
                 /*Aqui ya digo si se ha encontrado lo que tiene que hacer es
-                * un for empezando del index ( la posicion de lo que vamos a eliminar va hasta final dell array*/
+                 * un for empezando del index ( la posicion de lo que vamos a eliminar va hasta final dell array*/
                 if (index != -1) {
                     for (int i = index; i < cliente.getPeliculasAlquildas().length - 1; i++) {
                         cliente.getPeliculasAlquildas()[i] = cliente.getPeliculasAlquildas()[i + 1];
@@ -134,14 +134,14 @@ public class VideoDaw {
                     pelicula.setAlquilada(false);
                     resultado = true;
                 }
+            }
         }
-}
-        return  resultado;
+        return resultado;
     }
 
-    public boolean darDeBajaCliente (Cliente cliente){
+    public boolean darDeBajaCliente(Cliente cliente) {
         boolean resultado = false;
-        if (cliente!=null){
+        if (cliente != null) {
             int index = -1;
             for (int i = 0; i < clientesRegistrados.length; i++) {
                 if (clientesRegistrados[i] != null) {
@@ -153,25 +153,25 @@ public class VideoDaw {
             }
             if (index != -1) {
                 for (int i = index; i < clientesRegistrados.length - 1; i++) {
-                   // [i+1] Porque quiero copiar el elemento que está a la derecha en la posición actual, desplazándolo una posición hacia la izquierda.
-                  clientesRegistrados[i] = clientesRegistrados[i + 1];
+                    // [i+1] Porque quiero copiar el elemento que está a la derecha en la posición actual, desplazándolo una posición hacia la izquierda.
+                    clientesRegistrados[i] = clientesRegistrados[i + 1];
 
                 }
-                clientesRegistrados[clientesRegistrados.length-1] = null;
+                clientesRegistrados[clientesRegistrados.length - 1] = null;
                 resultado = true;
                 cliente.setFechaBaja(LocalDate.now()); //Registra la fecha de baja.
             }
 
         }
 
-        return  resultado;
+        return resultado;
     }
 
-    public boolean registrarCliente(Cliente cliente){
+    public boolean registrarCliente(Cliente cliente) {
         boolean resultado = false;
 
         boolean dniDuplicado = false;
-        if (cliente!=null) {
+        if (cliente != null) {
             for (int i = 0; i < clientesRegistrados.length; i++) {
                 if (clientesRegistrados[i] != null) {
                     if (clientesRegistrados[i].getDni().equals(cliente.getDni())) {
@@ -182,30 +182,30 @@ public class VideoDaw {
             }
         }
 
-                if (cliente != null && !dniDuplicado){
-                    for (int j = 0; j <clientesRegistrados.length ; j++) {
-                        if (clientesRegistrados[j] == null){
+        if (cliente != null && !dniDuplicado) {
+            for (int j = 0; j < clientesRegistrados.length; j++) {
+                if (clientesRegistrados[j] == null) {
 
-                            clientesRegistrados[j] = cliente;
-                            resultado = true;
-                            break;
-                        }
-
-
-                    }
-
+                    clientesRegistrados[j] = cliente;
+                    resultado = true;
+                    break;
                 }
+
+
+            }
+
+        }
 
         return resultado;
     }
 
 
-    public boolean registrarPelicula(Pelicula pelicula){
+    public boolean registrarPelicula(Pelicula pelicula) {
         boolean resultado = false;
         boolean idPeliDuplicado = false;
-        if (pelicula != null){
+        if (pelicula != null) {
 
-            for (int i = 0; i <peliculasRegistradas.length ; i++) {
+            for (int i = 0; i < peliculasRegistradas.length; i++) {
                 if (peliculasRegistradas[i] != null) {
                     if (peliculasRegistradas[i].getId() == pelicula.getId()) {
                         idPeliDuplicado = true;
@@ -214,26 +214,26 @@ public class VideoDaw {
                 }
             }
         }
-            if (pelicula != null && !idPeliDuplicado) {
-                for (int j = 0; j < peliculasRegistradas.length; j++) {
+        if (pelicula != null && !idPeliDuplicado) {
+            for (int j = 0; j < peliculasRegistradas.length; j++) {
 
-                    if (peliculasRegistradas[j] == null) {
+                if (peliculasRegistradas[j] == null) {
 
-                        peliculasRegistradas[j] = pelicula;
-                        resultado = true;
-                        break;
-                    }
+                    peliculasRegistradas[j] = pelicula;
+                    resultado = true;
+                    break;
                 }
             }
+        }
 
         return resultado;
     }
 
 
-    public boolean darDeBajaPelicula (Pelicula pelicula ){
+    public boolean darDeBajaPelicula(Pelicula pelicula) {
         boolean resultado = false;
 
-        if (pelicula!=null){
+        if (pelicula != null) {
             int index = -1;
             for (int i = 0; i < peliculasRegistradas.length; i++) {
                 if (peliculasRegistradas[i] != null) {
@@ -249,7 +249,7 @@ public class VideoDaw {
                     peliculasRegistradas[i] = peliculasRegistradas[i + 1];
 
                 }
-                peliculasRegistradas[peliculasRegistradas.length-1] = null;
+                peliculasRegistradas[peliculasRegistradas.length - 1] = null;
                 resultado = true;
                 pelicula.setFechaBaja(LocalDate.now()); //Registra la fecha de baja.
             }

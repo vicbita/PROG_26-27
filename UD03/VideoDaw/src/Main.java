@@ -1,12 +1,11 @@
 import java.time.LocalDate;
 import java.util.Scanner;
 
-public class Main
-{
+public class Main {
     public static void main(String[] args) {
         final String cifPattern = "[0-9]{8}[A-Z]{1}";
         final String dniPattern = "[0-9]{8}[A-Z]{1}";
-        final String idPattern  = "[0-9]{4}";
+        final String idPattern = "[0-9]{4}";
 
         int contadorSocios = 1;
         VideoDaw videoclub = null;// Creando variable para poder usar el objeto
@@ -15,7 +14,6 @@ public class Main
         Scanner scan = new Scanner(System.in);
         IO.println("======Bienvenido a nuestra app de VIDEODAW======");
         IO.println("Primero registra un videoclub");
-
 
 
         String opcion = "s";
@@ -47,9 +45,7 @@ public class Main
 
                         videoclub = new VideoDaw(cif, direccion, LocalDate.now()); //Creacion del objeto en videodaw
 
-                    }
-
-                    else {
+                    } else {
                         IO.println("Ya existe un videoclub registrado.");
                     }
 
@@ -72,7 +68,7 @@ public class Main
                         videoclub.registrarPelicula(pelicula);
 
 
-                    }else {
+                    } else {
                         IO.println("Primero hay que rigastrar un videoclub jo!");
                     }
 
@@ -96,7 +92,7 @@ public class Main
                         String nombre = scan.nextLine();
 
                         IO.println("Introduce direccion: (EJ: Avenida de la Concorida)");
-                        String direccion= scan.nextLine();
+                        String direccion = scan.nextLine();
 
                         IO.println("Introduce Fecha de nacimiento: (EJ: yyyy-MM-dd)");
                         LocalDate fechaNacimiento = LocalDate.parse(scan.nextLine());// Localdate.parse guarda la fecha como localdate y no como String
@@ -114,7 +110,6 @@ public class Main
                     break;
 
 
-
                 case "4":
 
                     if (videoclub != null) {
@@ -124,9 +119,9 @@ public class Main
 
                         Pelicula pelicula = null;
 
-                        for (int i = 0; i <videoclub.getPeliculasRegistradas().length ; i++) {
+                        for (int i = 0; i < videoclub.getPeliculasRegistradas().length; i++) {
 
-                            if (videoclub.getPeliculasRegistradas()[i]!= null){
+                            if (videoclub.getPeliculasRegistradas()[i] != null) {
 
                                 if (videoclub.getPeliculasRegistradas()[i].getId() == idPelicula) { //comprobacion de id
                                     pelicula = videoclub.getPeliculasRegistradas()[i]; //guardar la referencia al objeto
@@ -134,19 +129,19 @@ public class Main
                                 }
 
                             }
-                            
+
                         }
 
                         IO.println("Introduce el DNI de cliente");
                         String dni = scan.nextLine();
                         Cliente cliente = null;
 
-                        for (int i = 0; i <videoclub.getClientesRegistrados().length ; i++) {
+                        for (int i = 0; i < videoclub.getClientesRegistrados().length; i++) {
 
-                            if (videoclub.getClientesRegistrados()[i]!= null){
+                            if (videoclub.getClientesRegistrados()[i] != null) {
 
                                 if (videoclub.getClientesRegistrados()[i].getDni().equals(dni)) { //comprobacion de dni
-                                 cliente = videoclub.getClientesRegistrados()[i]; //guardar la referencia al objeto
+                                    cliente = videoclub.getClientesRegistrados()[i]; //guardar la referencia al objeto
                                     break;
                                 }
 
@@ -161,8 +156,6 @@ public class Main
                                 IO.println("No se ha podido alquilar. Comprueba que la película no esté alquilada y que el cliente tenga espacio.");
                             }
                         }
-
-
 
 
                     } else {
@@ -180,10 +173,10 @@ public class Main
                         String dni = scan.nextLine();
                         if (dni.matches(dniPattern)) {
 
-                            for (int i = 0; i <videoclub.getClientesRegistrados().length ; i++) {
+                            for (int i = 0; i < videoclub.getClientesRegistrados().length; i++) {
 
 
-                                if (videoclub.getClientesRegistrados()[i]!= null){
+                                if (videoclub.getClientesRegistrados()[i] != null) {
 
                                     if (videoclub.getClientesRegistrados()[i].getDni().equals(dni)) { //comprobacion de dni
                                         cliente = videoclub.getClientesRegistrados()[i]; //guardar la referencia al objeto
@@ -212,9 +205,9 @@ public class Main
 
                         Pelicula pelicula = null;
 
-                        for (int i = 0; i <videoclub.getPeliculasRegistradas().length ; i++) {
+                        for (int i = 0; i < videoclub.getPeliculasRegistradas().length; i++) {
 
-                            if (videoclub.getPeliculasRegistradas()[i]!= null){
+                            if (videoclub.getPeliculasRegistradas()[i] != null) {
 
                                 if (videoclub.getPeliculasRegistradas()[i].getId() == id) { //comprobacion de id
                                     pelicula = videoclub.getPeliculasRegistradas()[i];
@@ -228,9 +221,7 @@ public class Main
                         } else {
                             IO.println("No se ha podido dar de baja la película.");
                         }
-                    }
-
-                    else {
+                    } else {
                         IO.println("Registra Video club ya!");
                     }
 
@@ -253,11 +244,10 @@ public class Main
                     IO.println("Eres tonto, elige la opcion correcta!");
 
 
-
             }
 
         }
-        while (!opcion.equals("s")) ;
+        while (!opcion.equals("s"));
     }
 
 }

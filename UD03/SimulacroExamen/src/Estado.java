@@ -1,0 +1,3 @@
+public enum Estado {
+    EN_PROCESO, PENDIENTE, FINALIZADA, ENTREGADA
+}

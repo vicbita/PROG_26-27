@@ -82,6 +82,5 @@ public class Cliente extends Persona {
         }
         this.equiposRegistrados = equiposAux;
     }
-    
 
 }

@@ -159,7 +159,7 @@ public class VideoDaw {
                 }
                 clientesRegistrados[clientesRegistrados.length - 1] = null;
                 resultado = true;
-                cliente.setFechaBaja(LocalDate.now()); //Registra la fecha de baja.
+                cliente.setFechaBaja(LocalDate.now()); //Registra la fecha de baja.//Hacer una comprobacion de tal y darle de baja y no eliminar.!!!
             }
 
         }
@@ -256,10 +256,10 @@ public class VideoDaw {
         }
 
         return resultado;
-    }
+    }//Hacer una comprobacion de baja!!!
 
 
-//
+//        
 //     private void aumentarPeliculas(){
 //
 //        Pelicula [] pelisAux = new Pelicula[this.peliculasRegistradas.length * 2];

@@ -7,7 +7,7 @@ public class Equipo {
     private String tipo;
     private LocalDate fechaRegistro;
     private LocalDate fechaBaja;
-    private Reparacion reparacion []= new Reparacion[10];
+    private Reparacion reparacion [];
 
     public Equipo(String id, String marca, String modelo, String tipo, LocalDate fechaRegistro, Reparacion[] reparacion) {
         this.id = id;
@@ -15,7 +15,7 @@ public class Equipo {
         this.modelo = modelo;
         this.tipo = tipo;
         this.fechaRegistro = fechaRegistro;
-        this.reparacion = reparacion;
+        this.reparacion = new Reparacion[10];
     }
 
     public String getId() {
@@ -44,5 +44,10 @@ public class Equipo {
 
     public Reparacion[] getReparacion() {
         return reparacion;
+    }
+
+
+    public void darDeBaja() {
+        this.fechaBaja = LocalDate.now();
     }
 }

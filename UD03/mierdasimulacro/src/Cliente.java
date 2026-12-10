@@ -9,7 +9,7 @@ public class Cliente extends Persona {
     private Equipo equiposRegistrados[];
 
 
-    private int contadorNumSocio = 0;
+    private static int contadorNumSocio = 0;
     private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     public Cliente(String DNI, String nombre, String direccion, String telefono,
@@ -81,6 +81,43 @@ public class Cliente extends Persona {
             equiposAux[i] = this.equiposRegistrados[i];
         }
         this.equiposRegistrados = equiposAux;
+    }
+
+
+
+
+    public Equipo buscarEquipo(String id){
+        if (id !=  null) {
+            for (int i = 0; i < equiposRegistrados.length; i++) {
+                if (equiposRegistrados[i].getId() != null &&
+                        equiposRegistrados[i].getId().equals(id)) {
+                    return equiposRegistrados[i];
+                }
+            }
+        }
+            return  null;
+    }
+
+    public boolean darBajaEquipo(String id) {
+        boolean resultado = false;
+        if (id != null) {
+            if (this.buscarEquipo(id) != null) {
+                Equipo equipoBuscado = this.buscarEquipo(id); //Busca el equipo que tenga este ID y guarda el equipo encontrado en una variable llamada equipo
+                equipoBuscado.darDeBaja();
+                resultado = true;
+
+            }
+        }
+
+        return resultado;
+    }
+
+    public boolean darBajaCliente(String id) {
+        boolean resultado = false;
+        if (id != null) {
+
+        }
+        return resultado;
     }
 
 }

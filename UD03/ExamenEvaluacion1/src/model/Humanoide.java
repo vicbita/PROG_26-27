@@ -21,6 +21,7 @@ public abstract class Humanoide implements Calificable{
         this.numId = String.format("H-%04d", ++contadorId);
     }
 
+    //hacerle int!. Porque es calcular edad...
     public String calcularEdad(){
         this.edad = LocalDateTime.now().getYear() - fechaNacimiento.getYear();
         StringBuilder sb = new StringBuilder();

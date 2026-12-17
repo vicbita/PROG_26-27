@@ -15,7 +15,8 @@ public class Flota {
 
     public Flota(String nombre, Comandante rangoAlmirtante, int maxEscuadrones) {
         this.nombre = nombre;
-        this.codigo = String.format("AL-%03d-X", ++contadorCodigoFlota);
+       // this.codigo = String.format("AL-%03d-X", ++contadorCodigoFlota);
+        this.codigo = "AL"+String.format("%3d", ++contadorCodigoFlota)+ "X";
         this.rangoAlmirtante = rangoAlmirtante;
         this.maxEscuadrones = maxEscuadrones;
         this.fechaCreacion = LocalDate.now();
@@ -97,7 +98,11 @@ public class Flota {
     }
 
     public int calcularPersonal(){
-        int contador = 0;
+
+        //Almirante +1
+        //Reserva + 10
+
+        int contador = 1; //Por el Almirante
         for (int i = 0; i < pilotos.length; i++) {
             if (pilotos[i] != null) {
                 contador++;
@@ -137,6 +142,10 @@ public class Flota {
                     piloto.setRango(Rango.CAPITAN);
                     resultado = true;
                 }
+
+
+
+                //    piloto.getRango().ordinal() + 1; revisar como se sube de rango(se pasa de 0 a 1 en enum por ejemplo)
             }
 
         }
@@ -213,7 +222,7 @@ public class Flota {
         return resultado;
     }
 
-    public boolean moverAReserva (Piloto piloto){
+    public boolean moverAReserva (Piloto piloto){ //revisarñ
         boolean resultado = false;
 
         return resultado;
@@ -221,9 +230,26 @@ public class Flota {
     }
 
 
+    //Buscar escuadron por codigo
 
+    public Escuadron buscarEscuadronPorCodigo(String codigo){
+        Escuadron e = null;
+        if (codigo!= null && !codigo.isEmpty()){
+            if (escuadrones.length > 0){
+                for (int i = 0; i <escuadrones.length ; i++) {
+                    if (this.escuadrones[i].getCodigo().equalsIgnoreCase(codigo)){
+                        e = this.escuadrones[i];
+                        return e;
+                    }
 
+                }
 
+            }
+
+        }
+
+        return  e;
+    }
 
 
 }
